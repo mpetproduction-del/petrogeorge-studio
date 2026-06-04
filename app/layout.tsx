@@ -20,9 +20,9 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Petrogeorge Studio — Websites for Roofing Contractors",
+  title: "Petrogeorge Studio — Brand & Web Design",
   description:
-    "I build websites for roofing contractors. Sites that load fast, rank locally, and turn visitors into estimate requests. Built one at a time, by one person.",
+    "Petrogeorge Studio is a brand and web design studio. Identity and websites for businesses that care how they look. Fully remote.",
 }
 
 export default function RootLayout({
@@ -33,7 +33,7 @@ export default function RootLayout({
       lang="en"
       className={`${instrumentSerif.variable} ${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#fafaf9] text-[#0a0a0a]">
+      <body className="min-h-full flex flex-col bg-[#F4F4F5] text-[#0a0a0a]">
         {children}
       </body>
     </html>

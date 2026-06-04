@@ -9,11 +9,11 @@ export default function AboutSection() {
   const item = fadeUpItem(reduce)
 
   return (
-    <section className="bg-[#fafaf9] py-24 md:py-32">
+    <section id="about" className="scroll-mt-16 bg-[#F4F4F5] py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-12">
         <div className="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-20 xl:gap-28">
 
-          {/* ── Left col: portrait (5/12) ── */}
+          {/* Portrait */}
           <motion.div
             initial={reduce ? { opacity: 1 } : { opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -33,7 +33,7 @@ export default function AboutSection() {
             </div>
           </motion.div>
 
-          {/* ── Right col: text (7/12) ── */}
+          {/* Text */}
           <motion.div
             variants={stagger}
             initial="hidden"
@@ -43,22 +43,20 @@ export default function AboutSection() {
           >
             <motion.h2
               variants={item}
-              className="font-display text-3xl leading-tight tracking-tighter text-[#0a0a0a] md:text-5xl"
+              className="font-sans font-extrabold tracking-tight text-[#0a0a0a]"
+              style={{ fontSize: "clamp(1.8rem, 3.5vw, 3rem)", lineHeight: "1.1" }}
             >
-              The person who designs your site is the person who picks up the phone.
+              One studio. One person responsible for all of it.
             </motion.h2>
 
             <motion.p
               variants={item}
-              className="max-w-2xl font-sans text-lg leading-relaxed text-slate-700 md:text-xl"
+              className="max-w-2xl font-sans text-sm leading-relaxed text-slate-600 md:text-base"
             >
-              I&rsquo;m Michael. I&rsquo;m based in Salt Lake City and I build
-              websites for roofing contractors. Most local roofers are paying
-              for sites that don&rsquo;t load on phones, don&rsquo;t show up on
-              Google, and don&rsquo;t make it easy to get a quote. I rebuild
-              those sites — fast load times, real lead capture, local SEO that
-              actually works. Custom design, no templates. One project at a
-              time.
+              I&rsquo;m Michael. I design identities and build websites. No
+              subcontractors, no account managers, no templates. You work
+              directly with me from the first conversation to launch — and
+              after.
             </motion.p>
           </motion.div>
 

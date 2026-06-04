@@ -9,7 +9,7 @@ export default function ContactSection() {
   const item = fadeUpItem(reduce)
 
   return (
-    <section id="contact" className="bg-[#fafaf9] py-24 md:py-32">
+    <section id="contact" className="scroll-mt-16 bg-[#F4F4F5] py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-12">
         <motion.div
           variants={stagger}
@@ -19,26 +19,26 @@ export default function ContactSection() {
         >
           <motion.h2
             variants={item}
-            className="font-display text-4xl leading-[1.0] tracking-tighter text-[#0a0a0a] md:text-6xl"
+            className="font-sans font-extrabold tracking-tight text-[#0a0a0a]"
+            style={{ fontSize: "clamp(2.2rem, 5vw, 5rem)", lineHeight: "1.0" }}
           >
             Let&rsquo;s talk about
             <br />
-            your site.
+            your project.
           </motion.h2>
 
           <motion.p
             variants={item}
-            className="mt-12 max-w-2xl font-sans text-lg leading-relaxed text-slate-700"
+            className="mt-10 max-w-lg font-sans text-sm leading-relaxed text-slate-600 md:mt-12"
           >
-            Got a question about your site? Or something you want fixed on it?
-            I read every email.
+            Have a project in mind, or want to know if we&rsquo;d be a good
+            fit? Every email gets a reply.
           </motion.p>
 
-          {/* Giant email — hover transitions to emerald */}
-          <motion.div variants={item} className="mt-16">
+          <motion.div variants={item} className="mt-14">
             <a
               href="mailto:michael@petrogeorge.studio"
-              className="inline-block font-sans text-2xl font-medium text-[#0a0a0a] transition-colors duration-300 hover:text-emerald-700 md:text-4xl"
+              className="inline-block font-sans text-xl font-medium text-[#0a0a0a] transition-colors duration-300 hover:text-emerald-700 md:text-3xl"
             >
               michael@petrogeorge.studio
             </a>

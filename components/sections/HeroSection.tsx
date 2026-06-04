@@ -9,73 +9,128 @@ export default function HeroSection() {
   const item = fadeUpItem(reduce)
 
   return (
-    <section className="bg-[#fafaf9]">
-      <div className="mx-auto w-full max-w-7xl px-6 md:px-12">
+    <section className="relative overflow-hidden bg-[#F4F4F5]">
 
-        {/* ── Top bar ── */}
-        <div className="flex items-center justify-between pt-7 md:pt-9">
-          <span className="font-sans text-sm font-medium tracking-tight text-[#0a0a0a]">
-            Petrogeorge Studio
-          </span>
-          <div className="flex items-center gap-2">
-            <span className="size-1.5 animate-pulse rounded-full bg-emerald-700" />
-            <span className="font-sans text-[10px] uppercase tracking-[0.2em] text-slate-500">
-              Open for new projects
-            </span>
-          </div>
-        </div>
-
-        {/* ── Main headline block ── */}
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="show"
-          className="mt-24 pb-24 md:mt-32 md:pb-32"
+      {/* ── Orb — absolutely positioned to section, bleeds off right edge ── */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute hidden md:block"
+        style={{
+          width: "420px",
+          height: "420px",
+          right: "-50px",
+          top: "50%",
+          transform: "translateY(-50%)",
+          zIndex: 0,
+        }}
+      >
+        {/* Float wrapper */}
+        <div
+          style={{
+            position: "relative",
+            width: "100%",
+            height: "100%",
+            animation: reduce ? "none" : "heroOrbFloat 10s ease-in-out infinite",
+          }}
         >
-          {/* 10-of-12-column span — right side intentionally breathes */}
-          <div className="grid grid-cols-12">
+          {/* Main sphere — no blur, defined silhouette */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              borderRadius: "9999px",
+              background:
+                "radial-gradient(circle at 30% 25%, #FDFCFB 0%, #EDE5DC 38%, #D4D0CC 68%, #C4C6CC 100%)",
+              boxShadow:
+                "0 60px 90px -20px rgba(80, 70, 60, 0.20), 0 20px 40px -10px rgba(80, 70, 60, 0.10)",
+            }}
+          />
+
+          {/* Accent dot — warm, blurred, floats near bottom-right of sphere */}
+          <div
+            style={{
+              position: "absolute",
+              width: "88px",
+              height: "88px",
+              borderRadius: "9999px",
+              bottom: "20px",
+              right: "-18px",
+              background:
+                "radial-gradient(circle at 35% 35%, #DDD0BE 0%, #C8B89A 100%)",
+              filter: "blur(18px)",
+              opacity: 0.85,
+              animation: reduce
+                ? "none"
+                : "accentDotFloat 13s ease-in-out infinite",
+            }}
+          />
+        </div>
+      </div>
+
+      {/* ── Text content ── */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-12">
+        <div className="flex min-h-[calc(100vh-3.5rem)] items-center">
+          <motion.div
+            variants={container}
+            initial="hidden"
+            animate="show"
+            className="flex w-full flex-col py-20 md:py-0"
+          >
+            {/* Headline — constrained to 62% on desktop */}
             <motion.h1
               variants={item}
-              className="font-display col-span-12 text-5xl leading-[0.95] tracking-tighter text-[#0a0a0a] md:col-span-10 md:text-7xl lg:text-8xl"
+              className="font-sans font-bold tracking-tight text-[#0a0a0a] md:w-[62%]"
+              style={{
+                fontSize: "clamp(2.6rem, 5.5vw, 5.8rem)",
+                lineHeight: "0.97",
+              }}
             >
-              I build websites for
-              <br />
-              roofing contractors.
+              A brand and
+              {/* Controlled break: desktop only */}
+              <br className="hidden md:block" />
+              {" "}web design studio.
             </motion.h1>
-          </div>
 
-          {/* Subhead — deliberately constrained */}
-          <motion.p
-            variants={item}
-            className="mt-10 max-w-xl font-sans text-lg leading-relaxed text-slate-600 md:mt-12 md:text-xl"
-          >
-            Most roofers are paying for sites that lose them money. I build the
-            kind that ranks locally and turns visitors into estimate requests.
-          </motion.p>
-
-          {/* CTA — editorial text link, not a button */}
-          <motion.div variants={item} className="mt-14 md:mt-16">
-            <a
-              href="#work"
-              className="group inline-flex items-center gap-3 font-sans text-base font-medium text-[#0a0a0a]"
+            {/* Subline — tight gap, 16px, 40ch */}
+            <motion.p
+              variants={item}
+              className="mt-5 font-sans text-base leading-snug text-slate-500 md:mt-6"
+              style={{ maxWidth: "40ch" }}
             >
-              <span className="relative">
-                See a recent project
-                <span
-                  aria-hidden
-                  className="absolute -bottom-0.5 left-0 h-px bg-emerald-700"
-                  style={{ width: "calc(100% + 10px)" }}
-                />
-              </span>
-              <span className="text-slate-400 transition-transform duration-300 group-hover:translate-y-0.5">
-                ↓
-              </span>
-            </a>
+              Identity and websites for businesses that care how they look.
+              Fully remote.
+            </motion.p>
+
+            {/* See work */}
+            <motion.div variants={item} className="mt-10 md:mt-11">
+              <a
+                href="#work"
+                className="group inline-flex items-center gap-2 font-sans text-sm font-medium text-[#0a0a0a] transition-colors duration-200 hover:text-slate-500"
+              >
+                See work
+                <span className="transition-transform duration-300 group-hover:translate-y-0.5">
+                  ↓
+                </span>
+              </a>
+            </motion.div>
           </motion.div>
-        </motion.div>
-
-
+        </div>
       </div>
+
+      <style>{`
+        @keyframes heroOrbFloat {
+          0%   { transform: translateY(0px)   translateX(0px);  }
+          30%  { transform: translateY(-14px) translateX(5px);  }
+          65%  { transform: translateY(8px)   translateX(-4px); }
+          100% { transform: translateY(0px)   translateX(0px);  }
+        }
+        @keyframes accentDotFloat {
+          0%   { transform: translate(0px,   0px);  }
+          40%  { transform: translate(-7px, -12px); }
+          70%  { transform: translate(4px,  -5px);  }
+          100% { transform: translate(0px,   0px);  }
+        }
+      `}</style>
     </section>
   )
 }

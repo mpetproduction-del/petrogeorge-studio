@@ -11,16 +11,16 @@ import { fadeUpItem, staggerContainer, ease } from "@/lib/animate"
 
 const features = [
   {
-    title: "Interactive estimator",
-    body: "Visitors get a real-time price range based on roof size and material, without filling out a single form field. Lower friction than a traditional contact form.",
+    title: "Performance-first build",
+    body: "Every page loads in under a second. No bloat, no unnecessary scripts, nothing that slows the browser down or loses a visitor before they read a word.",
   },
   {
-    title: "FAQ schema for SEO",
-    body: "Every FAQ answer is marked up in JSON-LD so it's eligible to appear as a Google rich result. Most local competitors don't do this.",
+    title: "Structured for search",
+    body: "Semantic HTML and schema markup give search engines everything they need to understand and surface the content correctly.",
   },
   {
-    title: "Sticky mobile CTA",
-    body: "On phones, a Call Now button stays pinned to the bottom of the screen. Roofing-site traffic is mostly mobile — the CTA is always one tap away.",
+    title: "Designed for the device",
+    body: "The layout is built around the phone, not adapted from the desktop. The most important action is always one tap away.",
   },
 ]
 
@@ -44,11 +44,11 @@ export default function WorkSection() {
     <section
       id="work"
       ref={sectionRef}
-      className="bg-[#fafaf9] py-24 md:py-32 lg:py-40"
+      className="scroll-mt-16 bg-[#F4F4F5] py-24 md:py-32 lg:py-40"
     >
       <div className="mx-auto max-w-7xl px-6 md:px-12">
 
-        {/* ── Project label row ── */}
+        {/* Project label row */}
         <motion.div
           variants={stagger}
           initial="hidden"
@@ -66,11 +66,11 @@ export default function WorkSection() {
             variants={fadeUp}
             className="font-sans text-[10px] uppercase tracking-[0.2em] text-slate-500"
           >
-            Salt Lake City · 2026
+            Brand &amp; Web · 2026
           </motion.span>
         </motion.div>
 
-        {/* ── Section headline ── */}
+        {/* Section headline */}
         <motion.div
           variants={stagger}
           initial="hidden"
@@ -80,27 +80,22 @@ export default function WorkSection() {
         >
           <motion.h2
             variants={fadeUp}
-            className="font-display max-w-4xl text-4xl leading-[1.02] tracking-tighter text-[#0a0a0a] md:text-5xl lg:text-6xl"
+            className="font-sans font-extrabold max-w-4xl tracking-tight text-[#0a0a0a]"
+            style={{ fontSize: "clamp(2rem, 4.5vw, 4rem)", lineHeight: "1.0" }}
           >
-            A roofing site that doesn&rsquo;t look like a roofing site.
+            Wasatch Peak Roofing
           </motion.h2>
           <motion.p
             variants={fadeUp}
-            className="mt-8 max-w-2xl font-sans text-lg leading-relaxed text-slate-600 md:text-xl"
+            className="mt-6 max-w-xl font-sans text-sm leading-relaxed text-slate-600"
           >
-            Most local roofers have one of two sites: a 2014 WordPress template
-            their nephew built, or a Yelp-style listing they don&rsquo;t
-            control. Wasatch Peak gets a different kind of site — one that loads
-            in under a second on a contractor&rsquo;s truck-cab phone, captures
-            lead intent before a visitor leaves, and shows up when someone
-            searches &ldquo;roof repair Sandy Utah&rdquo; on a Tuesday morning
-            at 7am.
+            A complete brand and site for a Utah roofing company. Fast,
+            search-ready, built to convert visitors into calls.
           </motion.p>
         </motion.div>
 
-        {/* ── Browser chrome with parallax ── */}
+        {/* Browser chrome with parallax */}
         <motion.div style={{ y: browserY }}>
-          {/* Caption row above chrome */}
           <motion.div
             initial={reduce ? { opacity: 1 } : { opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -117,7 +112,6 @@ export default function WorkSection() {
             </span>
           </motion.div>
 
-          {/* Chrome — wrapped in link */}
           <motion.div
             initial={reduce ? { opacity: 1 } : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -131,7 +125,6 @@ export default function WorkSection() {
               className="block transition-transform duration-300 hover:-translate-y-1"
             >
               <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-2xl shadow-slate-900/15">
-                {/* Chrome top bar */}
                 <div className="flex h-10 items-center gap-3 border-b border-slate-200 bg-slate-100 px-4">
                   <div className="flex items-center gap-1.5">
                     <span className="size-3 rounded-full bg-red-400/80" />
@@ -144,7 +137,6 @@ export default function WorkSection() {
                     </span>
                   </div>
                 </div>
-                {/* Screenshot */}
                 <img
                   src="/demo-screenshot.png"
                   alt="Wasatch Peak Roofing website"
@@ -155,7 +147,7 @@ export default function WorkSection() {
           </motion.div>
         </motion.div>
 
-        {/* ── Three feature text blocks ── */}
+        {/* Three feature text blocks */}
         <motion.div
           variants={stagger}
           initial="hidden"
@@ -169,7 +161,7 @@ export default function WorkSection() {
               variants={fadeUp}
               className="border-l border-slate-200 pl-6"
             >
-              <h3 className="font-display mb-3 text-2xl leading-snug text-[#0a0a0a]">
+              <h3 className="font-sans font-semibold mb-3 text-base text-[#0a0a0a]">
                 {f.title}
               </h3>
               <p className="font-sans text-sm leading-relaxed text-slate-600">
@@ -179,7 +171,7 @@ export default function WorkSection() {
           ))}
         </motion.div>
 
-        {/* ── Live site link ── */}
+        {/* Live site link */}
         <motion.div
           initial={reduce ? { opacity: 1 } : { opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -191,7 +183,7 @@ export default function WorkSection() {
             href="https://wasatch-peak-roofing.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 font-sans text-base font-medium text-[#0a0a0a] transition-colors hover:text-slate-500"
+            className="group inline-flex items-center gap-2 font-sans text-sm font-medium text-[#0a0a0a] transition-colors hover:text-slate-500"
           >
             View the live site
             <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">

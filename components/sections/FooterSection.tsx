@@ -1,22 +1,21 @@
 export default function FooterSection() {
   return (
-    <footer className="border-t border-slate-200 bg-[#fafaf9] py-16">
+    <footer className="border-t border-slate-200 bg-[#F4F4F5] py-16">
       <div className="mx-auto max-w-7xl px-6 md:px-12">
 
-        {/* ── Main two-column block ── */}
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
 
-          {/* Left col (7/12): wordmark + tagline */}
+          {/* Wordmark + tagline */}
           <div className="md:col-span-7">
-            <p className="font-display text-4xl leading-tight tracking-tight text-[#0a0a0a] md:text-5xl">
+            <p className="font-sans font-extrabold text-3xl tracking-tight text-[#0a0a0a] md:text-4xl">
               Petrogeorge Studio
             </p>
             <p className="mt-4 max-w-md font-sans text-sm leading-relaxed text-slate-600">
-              Websites for roofing contractors. Built one at a time.
+              Brand and web design. Built one project at a time.
             </p>
           </div>
 
-          {/* Right col (5/12): contact links */}
+          {/* Email */}
           <div className="md:col-span-5 md:text-right">
             <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-slate-500">
               Get in Touch
@@ -33,16 +32,10 @@ export default function FooterSection() {
 
         </div>
 
-        {/* ── Bottom strip ── */}
         <div className="mt-16 border-t border-slate-200 pt-8">
-          <div className="flex items-center justify-between">
-            <p className="font-sans text-xs text-slate-500">
-              © 2026 Petrogeorge Studio
-            </p>
-            <p className="font-sans text-xs text-slate-500">
-              Salt Lake City, UT
-            </p>
-          </div>
+          <p className="font-sans text-xs text-slate-500">
+            © 2026 Petrogeorge Studio
+          </p>
         </div>
 
       </div>
